@@ -1,0 +1,154 @@
+
+--[[
+    ROWORD UNIVERSAL HUB
+    VERSION 1.0
+    MOBILE INTERFACE
+]]
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "RowordUniversalHub"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local main = Instance.new("Frame")
+main.Size = UDim2.fromOffset(340, 430)
+main.Position = UDim2.new(0.5, -170, 0.5, -215)
+main.BackgroundColor3 = Color3.fromRGB(12, 15, 25)
+main.BorderSizePixel = 0
+main.Parent = gui
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 12)
+
+local border = Instance.new("UIStroke", main)
+border.Color = Color3.fromRGB(0, 150, 255)
+border.Thickness = 1.5
+
+-- HEADER
+local header = Instance.new("TextLabel")
+header.Size = UDim2.new(1, -50, 0, 45)
+header.Position = UDim2.fromOffset(12, 0)
+header.BackgroundTransparency = 1
+header.Text = "ROWORD UNIVERSAL HUB"
+header.TextColor3 = Color3.fromRGB(0, 170, 255)
+header.Font = Enum.Font.GothamBold
+header.TextSize = 15
+header.TextXAlignment = Enum.TextXAlignment.Left
+header.Parent = main
+
+-- CLOSE BUTTON
+local close = Instance.new("TextButton")
+close.Size = UDim2.fromOffset(30, 30)
+close.Position = UDim2.new(1, -38, 0, 7)
+close.Text = "X"
+close.TextColor3 = Color3.new(1,1,1)
+close.BackgroundColor3 = Color3.fromRGB(180, 35, 50)
+close.Parent = main
+Instance.new("UICorner", close)
+
+close.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+-- STATUS
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(1, -20, 0, 25)
+status.Position = UDim2.fromOffset(10, 48)
+status.BackgroundTransparency = 1
+status.Text = "● HUB ONLINE | VERSION 1.0"
+status.TextColor3 = Color3.fromRGB(0, 220, 130)
+status.Font = Enum.Font.Gotham
+status.TextSize = 11
+status.Parent = main
+
+-- SCROLLING CONTENT
+local content = Instance.new("ScrollingFrame")
+content.Size = UDim2.new(1, -20, 1, -85)
+content.Position = UDim2.fromOffset(10, 78)
+content.BackgroundTransparency = 1
+content.BorderSizePixel = 0
+content.ScrollBarThickness = 3
+content.CanvasSize = UDim2.new(0, 0, 0, 0)
+content.Parent = main
+
+local layout = Instance.new("UIListLayout")
+layout.Padding = UDim.new(0, 8)
+layout.Parent = content
+
+layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    content.CanvasSize = UDim2.new(
+        0, 0, 0, layout.AbsoluteContentSize.Y + 10
+    )
+end)
+
+-- CREATE BUTTON
+local function createButton(name, callback)
+    local button = Instance.new("TextButton")
+    button.Size = UDim2.new(1, -5, 0, 42)
+    button.BackgroundColor3 = Color3.fromRGB(20, 30, 48)
+    button.Text = name
+    button.TextColor3 = Color3.fromRGB(230, 240, 255)
+    button.TextSize = 13
+    button.Font = Enum.Font.GothamBold
+    button.AutoButtonColor = true
+    button.Parent = content
+
+    Instance.new("UICorner", button).CornerRadius =
+        UDim.new(0, 8)
+
+    local outline = Instance.new("UIStroke", button)
+    outline.Color = Color3.fromRGB(0, 110, 190)
+    outline.Thickness = 1
+
+    button.MouseButton1Click:Connect(callback)
+    return button
+end
+
+-- MODULES
+local function notification(title, message)
+    status.Text = "● " .. title .. ": " .. message
+end
+
+createButton("HOME | Dashboard", function()
+    notification("HOME", "Welcome to Roword Hub")
+end)
+
+createButton("CURRENCY | Moedas", function()
+    notification("CURRENCY", "Painel demonstrativo")
+end)
+
+createButton("ITEMS | Itens", function()
+    notification("ITEMS", "Catálogo demonstrativo")
+end)
+
+createButton("SPEED | Velocidade", function()
+    notification("SPEED", "Configuração demonstrativa")
+end)
+
+createButton("GOD MODE | Proteção", function()
+    notification("GOD MODE", "Painel demonstrativo")
+end)
+
+createButton("TELEPORT | Zonas", function()
+    notification("TELEPORT", "Selecione uma zona autorizada")
+end)
+
+createButton("BUILD BOT | Construção", function()
+    notification("BUILD BOT", "Painel de construção")
+end)
+
+createButton("AUTO FARM | Coleta", function()
+    notification("AUTO FARM", "Painel demonstrativo")
+end)
+
+createButton("RANK FARMER | Níveis", function()
+    notification("RANK FARMER", "Painel de progresso")
+end)
+
+createButton("EXIT | Fechar Hub", function()
+    gui:Destroy()
+end)
+
+print("ROWORD UNIVERSAL HUB V1.0 carregado!")
